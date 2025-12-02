@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness For All | Strength for everyone. Wellness for life.</title>
+    <meta name="description" content="Premium unisex gym in [City]. Expert coaches, flexible plans, and a community that lifts you. Start your 7-day free trial today.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            black: '#0F1724', // Deep Charcoal
+                            coral: '#FF6B6B', // Energetic Coral
+                            coralHover: '#E85A5A',
+                            offWhite: '#F3F4F6',
+                            gray: '#4B5563',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Manrope', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        '2xl': '1rem',
+                        '3xl': '1.5rem',
+                    },
+                    boxShadow: {
+                        'glow': '0 0 20px rgba(255, 107, 107, 0.3)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        /* Custom Styles for polish not covered by Tailwind utilities */
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, h4 { font-family: 'Manrope', sans-serif; }
+        
+        .hero-overlay {
+            background: linear-gradient(to top, #0F1724 10%, rgba(15, 23, 36, 0.4) 100%);
+        }
+        
+        /* Smooth fade for modal */
+        #trialModal { transition: opacity 0.3s ease; }
+        .hidden-modal { opacity: 0; pointer-events: none; }
+        .visible-modal { opacity: 1; pointer-events: auto; }
+    </style>
+</head>
+<body class="bg-brand-offWhite text-brand-black antialiased selection:bg-brand-coral selection:text-white">
+
+    <header id="navbar" class="fixed w-full z-50 transition-all duration-300 py-6 bg-transparent">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <a href="#" class="text-2xl font-extrabold tracking-tight text-white flex items-center gap-2">
+                <i class="ph-fill ph-barbell text-brand-coral"></i>
+                Fitness<span class="text-brand-coral">For</span>All
+            </a>
+
+            <nav class="hidden md:flex space-x-8 text-sm font-medium text-gray-200">
+                <a href="#about" class="hover:text-brand-coral transition-colors">Philosophy</a>
+                <a href="#services" class="hover:text-brand-coral transition-colors">Programs</a>
+                <a href="#schedule" class="hover:text-brand-coral transition-colors">Schedule</a>
+                <a href="#pricing" class="hover:text-brand-coral transition-colors">Membership</a>
+            </nav>
+
+            <button onclick="openModal()" class="hidden md:block bg-brand-coral hover:bg-brand-coralHover text-white px-6 py-2.5 rounded-full font-bold text-sm shadow-glow transition-transform hover:scale-105">
+                Start 7-Day Free Trial
+            </button>
+
+            <button class="md:hidden text-white text-2xl">
+                <i class="ph ph-list"></i>
+            </button>
+        </div>
+    </header>
+
+    <section class="relative h-screen min-h-[600px] flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0 bg-brand-black">
+            <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=2070&auto=format&fit=crop" 
+                 alt="Diverse people working out in a gym" 
+                 class="w-full h-full object-cover opacity-60">
+        </div>
+        <div class="absolute inset-0 z-0 hero-overlay"></div>
+
+        <div class="relative z-10 container mx-auto px-6 text-center">
+            <h1 class="text-5xl md:text-7xl font-extrabold text-white mb-6 leading-tight tracking-tight">
+                Fitness For All — <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-coral to-orange-400">Strength for everyone.</span>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
+                Premium unisex gym, expert coaches, flexible plans. Join a community that lifts you — literally and figuratively.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button onclick="openModal()" class="bg-brand-coral hover:bg-brand-coralHover text-white px-8 py-4 rounded-full font-bold text-lg shadow-lg transition-transform hover:scale-105">
+                    Start 7-Day Free Trial
+                </button>
+                <a href="#pricing" class="bg-white/10 backdrop-blur-md border border-white/20 hover:bg-white/20 text-white px-8 py-4 rounded-full font-bold text-lg transition-colors">
+                    View Memberships
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-white py-16 -mt-8 relative z-20 rounded-t-3xl shadow-xl mx-2 md:mx-0">
+        <div class="container mx-auto px-6 grid md:grid-cols-3 gap-12 text-center md:text-left">
+            <div class="flex flex-col items-center md:items-start">
+                <div class="bg-brand-offWhite p-4 rounded-2xl mb-4 text-brand-coral text-3xl">
+                    <i class="ph-fill ph-users-three"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Unisex & Inclusive</h3>
+                <p class="text-brand-gray text-sm leading-relaxed">A judgment-free zone designed for every body type, gender, and fitness level.</p>
+            </div>
+            <div class="flex flex-col items-center md:items-start">
+                <div class="bg-brand-offWhite p-4 rounded-2xl mb-4 text-brand-coral text-3xl">
+                    <i class="ph-fill ph-medal"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Expert Coaches</h3>
+                <p class="text-brand-gray text-sm leading-relaxed">Certified trainers who focus on your form, health, and personal goals.</p>
+            </div>
+            <div class="flex flex-col items-center md:items-start">
+                <div class="bg-brand-offWhite p-4 rounded-2xl mb-4 text-brand-coral text-3xl">
+                    <i class="ph-fill ph-clock"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Flexible Plans</h3>
+                <p class="text-brand-gray text-sm leading-relaxed">Open 24/7 access, diverse class schedules, and no locked-in long term contracts.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-20 bg-brand-offWhite">
+        <div class="container mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+            <div class="order-2 md:order-1 relative">
+                <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?q=80&w=1000&auto=format&fit=crop" 
+                     alt="Coach helping a member" 
+                     class="rounded-2xl shadow-2xl z-10 relative">
+                <div class="absolute -bottom-6 -left-6 bg-brand-coral w-32 h-32 rounded-full opacity-20 z-0"></div>
+            </div>
+            <div class="order-1 md:order-2">
+                <h2 class="text-4xl font-bold mb-6 text-brand-black">We believe fitness is a human right.</h2>
+                <p class="text-brand-gray mb-6 leading-relaxed">
+                    Fitness For All wasn’t built for influencers; it was built for real people. Our mission is to democratize strength. Whether you are recovering from an injury, training for a marathon, or just want to carry your groceries with ease, you belong here.
+                </p>
+                <p class="text-brand-gray mb-8">
+                    We are fully wheelchair accessible and offer dedicated "Intro to Gym" hours for absolute beginners who might feel intimidated by heavy weights.
+                </p>
+                <div class="flex items-center gap-4">
+                    <div class="flex -space-x-4">
+                        <img class="w-12 h-12 rounded-full border-2 border-white" src="https://i.pravatar.cc/100?img=33" alt="Founder">
+                        <img class="w-12 h-12 rounded-full border-2 border-white" src="https://i.pravatar.cc/100?img=47" alt="Coach">
+                        <img class="w-12 h-12 rounded-full border-2 border-white" src="https://i.pravatar.cc/100?img=12" alt="Coach">
+                    </div>
+                    <span class="text-sm font-bold text-brand-black">Meet our team &rarr;</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-4xl font-bold mb-4">Programs engineered for results.</h2>
+                <p class="text-brand-gray">From solo lifting to high-energy group classes, find your rhythm.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <article class="bg-brand-offWhite p-8 rounded-2xl hover:shadow-xl transition-shadow group">
+                    <div class="h-12 w-12 bg-white rounded-full flex items-center justify-center text-brand-coral mb-6 shadow-sm">
+                        <i class="ph-fill ph-barbell text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Gym Access</h3>
+                    <p class="text-sm text-brand-gray mb-6">24/7 access to state-of-the-art cardio, free weights, and functional training zones.</p>
+                    <a href="#pricing" class="text-brand-black font-bold text-sm group-hover:text-brand-coral transition-colors flex items-center gap-1">
+                        View Memberships <i class="ph-bold ph-arrow-right"></i>
+                    </a>
+                </article>
+
+                <article class="bg-brand-black text-white p-8 rounded-2xl shadow-xl transform md:-translate-y-4">
+                    <div class="h-12 w-12 bg-white/10 rounded-full flex items-center justify-center text-brand-coral mb-6">
+                        <i class="ph-fill ph-users text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Group Classes</h3>
+                    <p class="text-sm text-gray-300 mb-6">HIIT, Yoga, and Strength circuits led by motivators. 45 mins of pure energy.</p>
+                    <a href="#schedule" class="text-white font-bold text-sm hover:text-brand-coral transition-colors flex items-center gap-1">
+                        Book a Class <i class="ph-bold ph-arrow-right"></i>
+                    </a>
+                </article>
+
+                <article class="bg-brand-offWhite p-8 rounded-2xl hover:shadow-xl transition-shadow group">
+                    <div class="h-12 w-12 bg-white rounded-full flex items-center justify-center text-brand-coral mb-6 shadow-sm">
+                        <i class="ph-fill ph-heart-beat text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Personal Training</h3>
+                    <p class="text-sm text-brand-gray mb-6">1-on-1 coaching with customized nutrition and recovery plans.</p>
+                    <button onclick="openModal()" class="text-brand-black font-bold text-sm group-hover:text-brand-coral transition-colors flex items-center gap-1">
+                        Book Consultation <i class="ph-bold ph-arrow-right"></i>
+                    </button>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section id="schedule" class="py-20 bg-brand-offWhite">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold mb-10 text-center">Class Schedule</h2>
+            
+            <div class="flex flex-wrap justify-center gap-4 mb-8">
+                <button class="px-6 py-2 bg-brand-black text-white rounded-full text-sm font-bold">All Classes</button>
+                <button class="px-6 py-2 bg-white text-brand-gray hover:bg-gray-100 rounded-full text-sm font-bold transition-colors">Yoga</button>
+                <button class="px-6 py-2 bg-white text-brand-gray hover:bg-gray-100 rounded-full text-sm font-bold transition-colors">HIIT</button>
+                <button class="px-6 py-2 bg-white text-brand-gray hover:bg-gray-100 rounded-full text-sm font-bold transition-colors">Strength</button>
+            </div>
+
+            <div class="bg-white rounded-3xl shadow-sm overflow-hidden border border-gray-100">
+                <div class="grid grid-cols-4 md:grid-cols-5 gap-4 p-6 bg-gray-50 border-b border-gray-100 text-sm font-bold text-gray-400 uppercase tracking-wider">
+                    <div class="col-span-1">Time</div>
+                    <div class="col-span-2 md:col-span-1">Class</div>
+                    <div class="hidden md:block col-span-1">Trainer</div>
+                    <div class="hidden md:block col-span-1">Level</div>
+                    <div class="col-span-1 text-right">Action</div>
+                </div>
+
+                <div class="grid grid-cols-4 md:grid-cols-5 gap-4 p-6 border-b border-gray-100 items-center hover:bg-gray-50 transition-colors">
+                    <div class="col-span-1 font-bold text-brand-black">06:00 AM</div>
+                    <div class="col-span-2 md:col-span-1 font-bold">Sunrise Yoga</div>
+                    <div class="hidden md:block col-span-1 text-sm text-gray-500">Sarah J.</div>
+                    <div class="hidden md:block col-span-1 text-xs"><span class="bg-green-100 text-green-700 px-2 py-1 rounded-full">All Levels</span></div>
+                    <div class="col-span-1 text-right">
+                        <button class="text-brand-coral font-bold text-sm hover:underline">Book</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-4 md:grid-cols-5 gap-4 p-6 border-b border-gray-100 items-center hover:bg-gray-50 transition-colors">
+                    <div class="col-span-1 font-bold text-brand-black">07:30 AM</div>
+                    <div class="col-span-2 md:col-span-1 font-bold">HIIT Burn</div>
+                    <div class="hidden md:block col-span-1 text-sm text-gray-500">Mike T.</div>
+                    <div class="hidden md:block col-span-1 text-xs"><span class="bg-orange-100 text-orange-700 px-2 py-1 rounded-full">Intermediate</span></div>
+                    <div class="col-span-1 text-right">
+                        <button class="text-brand-coral font-bold text-sm hover:underline">Book</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-4 md:grid-cols-5 gap-4 p-6 items-center hover:bg-gray-50 transition-colors">
+                    <div class="col-span-1 font-bold text-brand-black">05:30 PM</div>
+                    <div class="col-span-2 md:col-span-1 font-bold">Powerlifting</div>
+                    <div class="hidden md:block col-span-1 text-sm text-gray-500">Alex R.</div>
+                    <div class="hidden md:block col-span-1 text-xs"><span class="bg-red-100 text-red-700 px-2 py-1 rounded-full">Advanced</span></div>
+                    <div class="col-span-1 text-right">
+                        <button class="text-brand-coral font-bold text-sm hover:underline">Book</button>
+                    </div>
+                </div>
+            </div>
+            <p class="text-center mt-6 text-sm text-brand-gray">Book your first class — no contract required.</p>
+        </div>
+    </section>
+
+    <section id="pricing" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-4xl font-bold mb-4">Transparent Pricing.</h2>
+                <p class="text-brand-gray">No hidden fees. Cancel anytime.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 items-start">
+                
+                <div class="border border-gray-200 p-8 rounded-2xl">
+                    <h3 class="text-xl font-bold mb-2">Day Pass</h3>
+                    <div class="text-3xl font-extrabold mb-4">$15</div>
+                    <p class="text-sm text-brand-gray mb-6">Perfect for travelers or trying us out.</p>
+                    <ul class="space-y-3 mb-8 text-sm">
+                        <li class="flex items-center gap-2"><i class="ph-bold ph-check text-brand-coral"></i> 1 Day Access</li>
+                        <li class="flex items-center gap-2"><i class="ph-bold ph-check text-brand-coral"></i> Locker Access</li>
+                    </ul>
+                    <button class="w-full py-3 border border-brand-black rounded-full font-bold hover:bg-brand-offWhite transition-colors">Buy Pass</button>
+                </div>
+
+                <div class="border-2 border-brand-coral p-8 rounded-2xl relative shadow-2xl">
+                    <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-brand-coral text-white text-xs font-bold px-4 py-1 rounded-full uppercase tracking-wide">Most Popular</div>
+                    <h3 class="text-xl font-bold mb-2">Monthly Member</h3>
+                    <div class="text-3xl font-extrabold mb-4">$59<span class="text-sm font-normal text-gray-400">/mo</span></div>
+                    <p class="text-sm text-brand-gray mb-6">Unlimited access + classes.</p>
+                    <ul class="space-y-3 mb-8 text-sm">
+                        <li class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-brand-coral"></i> 24/7 Gym Access</li>
+                        <li class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-brand-coral"></i> Unlimited Group Classes</li>
+                        <li class="flex items-center gap-2"><i class="ph-fill ph-check-circle text-brand-coral"></i> 1 Free PT Session</li>
+                    </ul>
+                    <button onclick="openModal()" class="w-full py-3 bg-brand-coral hover:bg-brand-coralHover text-white rounded-full font-bold transition-colors shadow-glow">Start 7-Day Free Trial</button>
+                    <p class="text-center text-xs text-gray-400 mt-4">Try before you commit — free week available.</p>
+                </div>
+
+                <div class="border border-gray-200 p-8 rounded-2xl">
+                    <h3 class="text-xl font-bold mb-2">Annual Pro</h3>
+                    <div class="text-3xl font-extrabold mb-4">$49<span class="text-sm font-normal text-gray-400">/mo</span></div>
+                    <p class="text-sm text-brand-gray mb-6">Billed annually. Save $120/year.</p>
+                    <ul class="space-y-3 mb-8 text-sm">
+                        <li class="flex items-center gap-2"><i class="ph-bold ph-check text-brand-coral"></i> All Monthly Perks</li>
+                        <li class="flex items-center gap-2"><i class="ph-bold ph-check text-brand-coral"></i> Priority Booking</li>
+                        <li class="flex items-center gap-2"><i class="ph-bold ph-check text-brand-coral"></i> Guest Passes</li>
+                    </ul>
+                    <button class="w-full py-3 border border-brand-black rounded-full font-bold hover:bg-brand-offWhite transition-colors">Select Annual</button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-brand-black text-white pt-20 pb-10">
+        <div class="container mx-auto px-6 grid md:grid-cols-4 gap-12 mb-16">
+            <div class="col-span-1 md:col-span-2">
+                <a href="#" class="text-2xl font-extrabold tracking-tight mb-6 block">
+                    Fitness<span class="text-brand-coral">For</span>All
+                </a>
+                <p class="text-gray-400 text-sm max-w-sm mb-6">
+                    Strength for everyone. Wellness for life. We are a community-driven gym focused on making fitness accessible, inclusive, and enjoyable for all.
+                </p>
+                <div class="flex gap-4">
+                    <a href="#" class="text-gray-400 hover:text-white"><i class="ph-fill ph-instagram-logo text-2xl"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white"><i class="ph-fill ph-facebook-logo text-2xl"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white"><i class="ph-fill ph-twitter-logo text-2xl"></i></a>
+                </div>
+            </div>
+            
+            <div>
+                <h4 class="font-bold mb-4">Gym</h4>
+                <ul class="space-y-3 text-sm text-gray-400">
+                    <li><a href="#about" class="hover:text-brand-coral">About Us</a></li>
+                    <li><a href="#trainers" class="hover:text-brand-coral">Trainers</a></li>
+                    <li><a href="#schedule" class="hover:text-brand-coral">Schedule</a></li>
+                    <li><a href="#" class="hover:text-brand-coral">Blog</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-bold mb-4">Contact</h4>
+                <ul class="space-y-3 text-sm text-gray-400">
+                    <li class="flex items-center gap-2"><i class="ph-bold ph-map-pin"></i> 123 Fitness Ave, Metro City</li>
+                    <li class="flex items-center gap-2"><i class="ph-bold ph-envelope"></i> hello@fitnessforall.com</li>
+                    <li class="flex items-center gap-2"><i class="ph-bold ph-phone"></i> (555) 123-4567</li>
+                </ul>
+            </div>
+        </div>
+        <div class="container mx-auto px-6 border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500">
+            <p>&copy; 2023 Fitness For All. All rights reserved.</p>
+            <div class="flex gap-4 mt-4 md:mt-0">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Accessibility</a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="trialModal" class="fixed inset-0 z-[60] flex items-center justify-center hidden-modal backdrop-blur-sm bg-brand-black/50">
+        <div class="bg-white rounded-3xl p-8 max-w-md w-full mx-4 shadow-2xl relative transform transition-all scale-100">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-brand-black">
+                <i class="ph-bold ph-x text-xl"></i>
+            </button>
+            
+            <div class="text-center mb-6">
+                <h3 class="text-2xl font-bold mb-2">Claim Your Free Week</h3>
+                <p class="text-sm text-brand-gray">Full access to gym & classes. No credit card required.</p>
+            </div>
+
+            <form class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-brand-black mb-1 uppercase tracking-wide">Full Name</label>
+                    <input type="text" placeholder="Jane Doe" class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-coral/50">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-brand-black mb-1 uppercase tracking-wide">Email</label>
+                    <input type="email" placeholder="jane@example.com" class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-coral/50">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-brand-black mb-1 uppercase tracking-wide">Phone</label>
+                    <input type="tel" placeholder="(555) 000-0000" class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-coral/50">
+                </div>
+                <button type="button" class="w-full bg-brand-coral hover:bg-brand-coralHover text-white font-bold py-4 rounded-full shadow-lg transition-transform hover:scale-[1.02]">
+                    Get My Free Pass
+                </button>
+                <p class="text-xs text-center text-gray-400 mt-2">By joining, you agree to our Terms & Privacy Policy.</p>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Sticky Header Logic
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-white/90', 'backdrop-blur-md', 'shadow-sm', 'text-brand-black');
+                navbar.querySelectorAll('a, button').forEach(el => {
+                    if(!el.classList.contains('bg-brand-coral')) el.classList.remove('text-white');
+                    if(!el.classList.contains('bg-brand-coral')) el.classList.add('text-brand-black');
+                });
+            } else {
+                navbar.classList.remove('bg-white/90', 'backdrop-blur-md', 'shadow-sm', 'text-brand-black');
+                navbar.classList.add('bg-transparent');
+                navbar.querySelectorAll('nav a').forEach(el => {
+                    el.classList.add('text-gray-200');
+                    el.classList.remove('text-brand-black');
+                });
+            }
+        });
+
+        // Modal Logic
+        const modal = document.getElementById('trialModal');
+        function openModal() {
+            modal.classList.remove('hidden-modal');
+            modal.classList.add('visible-modal');
+        }
+        function closeModal() {
+            modal.classList.add('hidden-modal');
+            modal.classList.remove('visible-modal');
+        }
+        
+        // Close modal on outside click
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+    </script>
+</body>
+</html>
